@@ -2022,6 +2022,7 @@ a.footer__contact:hover {
 
   .burger {
     display: flex;
+    margin-left: auto;
   }
 
   .header__cta {
