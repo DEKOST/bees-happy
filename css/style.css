@@ -1981,6 +1981,33 @@ a.footer__contact:hover {
   text-underline-offset: 3px;
 }
 
+.booking-widget--mobile .booking-widget__frame {
+  display: none;
+}
+
+@media (max-width: 767px) {
+  .booking-widget__fallback {
+    font-size: 1rem;
+    text-align: center;
+  }
+
+  .booking-widget__fallback a {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    margin-top: 0.75rem;
+    padding: 0.9rem 2.2rem;
+    background: linear-gradient(135deg, var(--honey-500), var(--honey-600));
+    border-radius: 999px;
+    color: var(--white);
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    text-decoration: none;
+    box-shadow: 0 8px 22px rgba(201, 146, 46, 0.35);
+  }
+}
+
 @media (max-width: 860px) {
   #tl-booking-form {
     min-height: 820px;
