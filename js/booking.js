@@ -60,12 +60,12 @@
     var d = w.document;
     if (!d.getElementById('tl-booking-form')) return;
 
-    if (w.matchMedia && w.matchMedia('(max-width: 767px)').matches) {
+    if (!d.body.hasAttribute('data-booking-page') && w.matchMedia && w.matchMedia('(max-width: 767px)').matches) {
       var widget = d.querySelector('.booking-widget');
       if (widget) widget.classList.add('booking-widget--mobile');
       var fb = d.querySelector('.booking-widget__fallback');
       if (fb) {
-        fb.innerHTML = 'Форма онлайн-бронирования загружается на экранах шире 768&nbsp;px. <a href="https://bees-happy.ru/booking/" target="_blank" rel="noopener">Забронировать на bees-happy.ru</a>';
+        fb.innerHTML = 'Форма онлайн-бронирования загружается на экранах шире 768&nbsp;px. <a href="booking/">Забронировать</a>';
       }
       return;
     }
