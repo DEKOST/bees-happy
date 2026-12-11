@@ -65,7 +65,7 @@
       if (widget) widget.classList.add('booking-widget--mobile');
       var fb = d.querySelector('.booking-widget__fallback');
       if (fb) {
-        fb.innerHTML = 'Форма онлайн-бронирования загружается на экранах шире 768&nbsp;px. <a href="booking/">Забронировать</a>';
+        fb.innerHTML = '<a href="booking/">Забронировать</a>';
       }
       return;
     }
