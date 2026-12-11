@@ -185,8 +185,12 @@
 
   /* ---------- 5. Лайтбокс галереи ---------- */
   var galleryItems = Array.prototype.slice.call(document.querySelectorAll('.gallery__item'));
+  var zoomItems = Array.prototype.slice.call(document.querySelectorAll('[data-lightbox]'));
 
-  if (galleryItems.length) {
+  /* Единый набор фото для лайтбокса: галерея + фото услуг */
+  var lightboxItems = galleryItems.concat(zoomItems);
+
+  if (lightboxItems.length) {
     var lightbox = document.createElement('div');
     lightbox.className = 'lightbox';
     lightbox.setAttribute('role', 'dialog');
@@ -207,11 +211,12 @@
     var lastFocused = null;
 
     var renderLb = function () {
-      var item = galleryItems[lbIndex];
+      var item = lightboxItems[lbIndex];
       var img = item.querySelector('img');
-      lbImg.src = item.getAttribute('href') || img.src;
+      var full = item.getAttribute('href') || img.src;
+      lbImg.src = full;
       lbImg.alt = img.alt || 'Фотография гостевого дома';
-      lbCounter.textContent = (lbIndex + 1) + ' / ' + galleryItems.length;
+      lbCounter.textContent = (lbIndex + 1) + ' / ' + lightboxItems.length;
     };
 
     var openLb = function (i) {
@@ -230,11 +235,11 @@
     };
 
     var stepLb = function (dir) {
-      lbIndex = (lbIndex + dir + galleryItems.length) % galleryItems.length;
+      lbIndex = (lbIndex + dir + lightboxItems.length) % lightboxItems.length;
       renderLb();
     };
 
-    galleryItems.forEach(function (item, i) {
+    lightboxItems.forEach(function (item, i) {
       item.addEventListener('click', function (e) {
         e.preventDefault();
         openLb(i);
@@ -274,4 +279,96 @@
       }
     });
   });
+
+  /* ---------- 7. Cookie-уведомление ---------- */
+  var COOKIE_KEY = 'beesHappyCookieConsent';
+
+  var getCookieConsent = function () {
+    try {
+      return window.localStorage.getItem(COOKIE_KEY);
+    } catch (err) {
+      return null;
+    }
+  };
+
+  var setCookieConsent = function (value) {
+    try {
+      window.localStorage.setItem(COOKIE_KEY, value);
+    } catch (err) { /* приватный режим */ }
+  };
+
+  var banner = document.getElementById('cookie-banner');
+
+  if (banner && !getCookieConsent()) {
+    var policyUrl = banner.getAttribute('data-policy-url') || 'docs/privacy-policy.html';
+    var acceptBtn = banner.querySelector('.cookie-banner__btn--accept');
+    var settingsBtn = banner.querySelector('.cookie-banner__btn--settings');
+    var hideTimer = null;
+
+    var showBanner = function () {
+      banner.classList.add('is-visible');
+    };
+
+    var hideBanner = function () {
+      banner.classList.remove('is-visible');
+      window.clearTimeout(hideTimer);
+    };
+
+    if (acceptBtn) {
+      acceptBtn.addEventListener('click', function () {
+        setCookieConsent('accepted');
+        hideBanner();
+      });
+    }
+
+    var popup = document.getElementById('cookie-settings');
+    var closePopup = function () {
+      if (popup) {
+        popup.classList.remove('is-open');
+        document.body.classList.remove('no-scroll');
+      }
+    };
+
+    if (settingsBtn && popup) {
+      settingsBtn.addEventListener('click', function () {
+        popup.classList.add('is-open');
+        document.body.classList.add('no-scroll');
+      });
+
+      popup.addEventListener('click', function (e) {
+        if (e.target === popup || e.target.closest('.cookie-settings__close')) closePopup();
+      });
+
+      var popupAccept = popup.querySelector('.cookie-settings__btn--accept');
+      var popupConfirm = popup.querySelector('.cookie-settings__btn--confirm');
+
+      if (popupAccept) {
+        popupAccept.addEventListener('click', function () {
+          setCookieConsent('accepted');
+          closePopup();
+          hideBanner();
+        });
+      }
+
+      if (popupConfirm) {
+        popupConfirm.addEventListener('click', function () {
+          var perf = popup.querySelector('#cookie-perf');
+          var func = popup.querySelector('#cookie-functional');
+          var parts = ['necessary'];
+          if (perf && perf.checked) parts.push('performance');
+          if (func && func.checked) parts.push('functional');
+          setCookieConsent(parts.join(','));
+          closePopup();
+          hideBanner();
+        });
+      }
+
+      document.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape' && popup.classList.contains('is-open')) closePopup();
+      });
+    }
+
+    /* Показываем баннер после небольшой задержки, чтобы не мешать первому экрану */
+    hideTimer = window.setTimeout(showBanner, 1200);
+  }
 })();

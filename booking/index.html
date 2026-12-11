@@ -10,10 +10,14 @@
   <meta property="og:description" content="Онлайн-бронирование гостевых домов BEES-HAPPY: выберите даты и количество гостей.">
   <meta property="og:type" content="website">
   <meta property="og:image" content="https://bees-happy.ru/img/991eab8a01b05d63.webp">
+  <meta property="og:image:alt" content="Гостевой дом BEES-HAPPY">
   <meta property="og:locale" content="ru_RU">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Бронирование — BEES-HAPPY, с. Пчельники">
   <meta name="twitter:image" content="https://bees-happy.ru/img/991eab8a01b05d63.webp">
+  <meta name="twitter:image:alt" content="Гостевой дом BEES-HAPPY">
+  <meta property="place:location:latitude" content="51.9746">
+  <meta property="place:location:longitude" content="39.488791">
   <link rel="canonical" href="https://bees-happy.ru/booking/">
   <link rel="icon" type="image/png" href="../img/favicon.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -21,11 +25,35 @@
   <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400;1,600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="../css/style.css">
   <script>document.documentElement.classList.add('js');</script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebPage",
+        "@id": "https://bees-happy.ru/booking/#webpage",
+        "url": "https://bees-happy.ru/booking/",
+        "name": "Бронирование гостевых домов — BEES-HAPPY",
+        "inLanguage": "ru",
+        "isPartOf": { "@id": "https://bees-happy.ru/#website" },
+        "breadcrumb": { "@id": "https://bees-happy.ru/booking/#breadcrumb" }
+      },
+      {
+        "@type": "BreadcrumbList",
+        "@id": "https://bees-happy.ru/booking/#breadcrumb",
+        "itemListElement": [
+          { "@type": "ListItem", "position": 1, "item": { "@id": "https://bees-happy.ru/", "name": "Главная" } },
+          { "@type": "ListItem", "position": 2, "item": { "@id": "https://bees-happy.ru/booking/", "name": "Бронирование" } }
+        ]
+      }
+    ]
+  }
+  </script>
 </head>
 <body data-booking-page>
 
 <!-- ========== ШАПКА ========== -->
-<header class="header header--overlay">
+<header class="header">
   <div class="container header__inner">
     <a href="../index.html" class="logo" aria-label="BEES-HAPPY — на главную">
       <img class="logo__img" src="../img/f842da20b4cc79ff.webp" alt="Логотип BEES-HAPPY" width="44" height="44">
@@ -99,6 +127,12 @@
 <main>
 
   <!-- ========== ОНЛАЙН-БРОНИРОВАНИЕ ========== -->
+  <section class="page-hero">
+    <div class="container">
+      <h1 class="page-hero__title">Бронирование гостевых домов</h1>
+    </div>
+  </section>
+
   <section class="section section--tight" id="booking">
     <div class="container">
       <div class="booking-widget" data-reveal>
@@ -106,6 +140,7 @@
           <p class="section__eyebrow">Бронирование</p>
           <h2 class="section__title">Забронировать <em>онлайн</em></h2>
           <p class="section__lead">Выберите даты заезда и выезда, укажите количество гостей — форма бронирования подберёт свободный дом и покажет актуальные цены.</p>
+          <p class="booking-widget__note">При отмене бронирования аванс не возвращается.</p>
         </div>
         <div class="booking-widget__frame">
           <div id="tl-booking-form"></div>
@@ -127,7 +162,58 @@
   </div>
 </footer>
 
-<script src="../js/main.js"></script>
+<script src="../js/main.js" defer></script>
 <script src="../js/booking.js" defer></script>
+
+<!-- ========== COOKIE-УВЕДОМЛЕНИЕ ========== -->
+<div class="cookie-banner" id="cookie-banner" data-policy-url="../docs/privacy-policy.html" role="region" aria-label="Уведомление о файлах cookie">
+  <p class="cookie-banner__text">Этот сайт использует файлы cookie, чтобы улучшить работу сайта и ваш опыт взаимодействия с ним. Нажмите «Принять все», чтобы согласиться с использованием всех файлов cookie, или «Настроить cookie», чтобы управлять своими предпочтениями. Для получения дополнительной информации ознакомьтесь с <a href="../docs/privacy-policy.html">Политикой конфиденциальности файлов cookie.</a></p>
+  <div class="cookie-banner__actions">
+    <button class="cookie-banner__btn cookie-banner__btn--accept" type="button">Принять все</button>
+    <button class="cookie-banner__btn cookie-banner__btn--settings" type="button">Настроить cookie</button>
+  </div>
+</div>
+
+<!-- ========== НАСТРОЙКИ COOKIE ========== -->
+<div class="cookie-settings" id="cookie-settings" role="dialog" aria-modal="true" aria-label="Настройки файлов cookie">
+  <div class="cookie-settings__panel">
+    <div class="cookie-settings__head">
+      <b class="cookie-settings__title">О файлах «Cookie»</b>
+      <button class="cookie-settings__close" type="button" aria-label="Закрыть настройки">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+      </button>
+    </div>
+    <div class="cookie-settings__body">
+      <p class="cookie-settings__text">Чтобы продолжить использование веб-сайта, выберите категории файлов cookie, использование которых разрешаете, и нажмите «Подтвердить выбор». Вы также можете «Принять все». Для получения дополнительной информации ознакомьтесь с <a href="../docs/privacy-policy.html">Политикой использования файлов cookie.</a></p>
+      <ul class="cookie-settings__list">
+        <li class="cookie-settings__item">
+          <div class="cookie-settings__item-head">
+            <p>Строго необходимые cookie</p>
+            <label class="cookie-switch"><input type="checkbox" checked disabled aria-label="Строго необходимые cookie (всегда включены)"><span class="cookie-switch__slider"></span></label>
+          </div>
+          <p class="cookie-settings__desc">Эти файлы cookie необходимы для функционирования веб-сайта и не могут быть отключены. Они позволяют использовать основные функции веб-сайта, такие как бронирование проживания. Эти файлы cookie не хранят личную информацию.</p>
+        </li>
+        <li class="cookie-settings__item">
+          <div class="cookie-settings__item-head">
+            <p>Cookie производительности</p>
+            <label class="cookie-switch"><input type="checkbox" id="cookie-perf" aria-label="Cookie производительности"><span class="cookie-switch__slider"></span></label>
+          </div>
+          <p class="cookie-settings__desc">Эти файлы cookie позволяют подсчитывать посещения и источники трафика, чтобы измерять и улучшать производительность сайта. Вся информация, которую собирают эти файлы cookie, агрегируется и анонимна.</p>
+        </li>
+        <li class="cookie-settings__item">
+          <div class="cookie-settings__item-head">
+            <p>Функциональные cookie</p>
+            <label class="cookie-switch"><input type="checkbox" id="cookie-functional" aria-label="Функциональные cookie"><span class="cookie-switch__slider"></span></label>
+          </div>
+          <p class="cookie-settings__desc">Функциональные файлы cookie позволяют веб-сайту запоминать ваши предпочтения. В результате можно персонализировать ваш опыт.</p>
+        </li>
+      </ul>
+    </div>
+    <div class="cookie-settings__foot">
+      <button class="cookie-settings__btn cookie-settings__btn--accept" type="button">Принять все</button>
+      <button class="cookie-settings__btn cookie-settings__btn--confirm" type="button">Подтвердить выбор</button>
+    </div>
+  </div>
+</div>
 </body>
 </html>

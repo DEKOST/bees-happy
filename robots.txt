@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+Disallow: /_qa/
+
+Sitemap: https://bees-happy.ru/sitemap.xml

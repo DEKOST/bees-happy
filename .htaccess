@@ -1,0 +1,26 @@
+# BEES-HAPPY — серверные правила
+# Канонические URL — в .html-виде (https://bees-happy.ru/about.html),
+# так как хостинг/rewrite не гарантирован (решение от 2026-12-11).
+# Каталожные URL старого сайта (генератор TravelLine) получают 301 на .html-виды.
+# /booking/ — настоящий каталог нового сайта, не редиректится.
+
+Options -MultiViews
+
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+
+  # /about/ -> /about.html (301) и т.д. — 5 страниц старого сайта
+  RewriteRule ^(about|rooms|services|photos|contacts)/?$ /$1.html [R=301,L]
+</IfModule>
+
+<IfModule mod_expires.c>
+  ExpiresActive On
+  ExpiresByType image/webp "access plus 1 month"
+  ExpiresByType image/png "access plus 1 month"
+  ExpiresByType text/css "access plus 1 week"
+  ExpiresByType application/javascript "access plus 1 week"
+</IfModule>
+
+<IfModule mod_deflate.c>
+  AddOutputFilterByType DEFLATE text/html text/css application/javascript application/json image/svg+xml
+</IfModule>

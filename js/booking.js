@@ -18,10 +18,25 @@
   var autoScroll = 'none';
   var bookingSource = getDefaultSource();
 
+  /* Параметры URL: ?lang=, ?currency=, ?room-type=, ?tl-room= (паритет со старым сайтом) */
+  var params = new URLSearchParams(w.location.search);
+
+  var langParam = params.get('lang');
+  if (langParam) language = langParam;
+
+  var currencyParam = params.get('currency');
+  if (currencyParam) currency = currencyParam;
+
+  var roomType = params.get('room-type') || params.get('tl-room');
+  if (roomType && !/^\d{3,}$/.test(roomType)) roomType = null;
+
+  /* Старый код: профиль «TL-EXPRESS.rooms» без tl-room, «TL-EXPRESS» с tl-room */
+  var formProfile = roomType ? 'TL-EXPRESS' : 'TL-EXPRESS.rooms';
+
   var q = [
-    ['setContext', 'TL-EXPRESS', 'ru'],
+    ['setContext', formProfile, language],
     ['embed', 'booking-form', {
-      gpPagePath: '/guest-account/',
+      gpPagePath: '/contacts.html',
       bfPagePath: '/booking/',
       provider: '58146',
       theme: 'express-yellow',
